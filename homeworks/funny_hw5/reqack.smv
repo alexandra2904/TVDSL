@@ -1,0 +1,19 @@
+MODULE main
+VAR
+  st : {s0, s1, s2, s3};
+ASSIGN
+  init(st) := s0;
+  next(st) := case
+    st = s0 : s1;
+    st = s1 : {s1, s2};
+    st = s2 : s0;
+    st = s3 : s3;
+  esac;
+DEFINE
+  idle := st = s0; req := st = s1; ack := st = s2; err := st = s3;
+LTLSPEC NAME P1 := G !err
+LTLSPEC NAME P2 := G (idle -> X req)
+LTLSPEC NAME P3 := G (req -> X (req | ack))
+LTLSPEC NAME P4 := G (req -> F ack)
+CTLSPEC NAME P5 := AG (req -> AF ack)
+CTLSPEC NAME P6 := EF ack

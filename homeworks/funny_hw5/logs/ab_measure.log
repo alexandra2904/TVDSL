@@ -1,0 +1,7 @@
+spin_por_p1 {'cmd': './pan -a -N p1', 'wall_ms': 15.0, 'peak_rss_mb': 129.9, 'exit': 0, 'repeats': 5}
+spin_por_p2 {'cmd': './pan -a -N p2', 'wall_ms': 13.9, 'peak_rss_mb': 129.8, 'exit': 0, 'repeats': 5}
+spin_por_p3 {'cmd': './pan -a -N p3', 'wall_ms': 10.4, 'peak_rss_mb': 129.8, 'exit': 0, 'repeats': 5}
+spin_por_p4 {'cmd': './pan -a -N p4', 'wall_ms': 10.3, 'peak_rss_mb': 129.8, 'exit': 0, 'repeats': 5}
+spin_bitstate_p4 {'cmd': './pan_bs -a -N p4', 'wall_ms': 3.9, 'peak_rss_mb': 17.8, 'exit': 0, 'repeats': 5}
+nusmv_bdd {'cmd': '/Users/sashamango/Downloads/NuSMV-2.6.0-Darwin/bin/NuSMV reqack.smv', 'wall_ms': 19.2, 'peak_rss_mb': 15.6, 'exit': 0, 'repeats': 5}
+nusmv_bmc {'cmd': '/Users/sashamango/Downloads/NuSMV-2.6.0-Darwin/bin/NuSMV -bmc -bmc_length 10 reqack.smv', 'wall_ms': 26.5, 'peak_rss_mb': 16.7, 'exit': 0, 'repeats': 5}
