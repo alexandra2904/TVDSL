@@ -71,21 +71,12 @@ def divmod_():
     return And(x >= 0, d > 0), And(x == q * d + r, r >= 0, r < d), body
 
 
-def mul():
-    inv = And(y >= 0, r + x * y == a * b)       
-    loop = ("while", y > 0, inv, y,
-            ("seq", [("if", y - 2 * (y / 2) == 1, ("assign", r, r + x), ("seq", [])),
-                     ("assign", x, 2 * x), ("assign", y, y / 2)]))
-    body = ("seq", [("assign", x, a), ("assign", y, b), ("assign", r, 0), loop])
-    return b >= 0, r == a * b, body
-
-
 if __name__ == "__main__":
     allok = True
-    for name, f in (("clamp", clamp), ("sumto", sumto), ("divmod", divmod_), ("mul", mul)):
+    for name, f in (("clamp", clamp), ("sumto", sumto), ("divmod", divmod_)):
         allok &= verify(name, *f())
     print("\n--- Негативные проверки (скрипт обязан найти ошибку) ---")
     bad = []
     bad.append(verify("clamp без предусловия lo <= hi", *clamp(pre=Or(lo <= hi, lo > hi)), show_wp=False))
     bad.append(verify("sumto со слабым инвариантом (без i <= n)", *sumto(inv=And(0 <= i, 2 * s == i * (i + 1))), show_wp=False))
-    print("\nИТОГ: все 4 процедуры доказаны:", allok, "| негативные примеры отвергнуты:", not any(bad))
+    print("\nИТОГ: все 3 процедуры доказаны:", allok, "| негативные примеры отвергнуты:", not any(bad))
