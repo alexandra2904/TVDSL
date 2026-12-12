@@ -15,15 +15,15 @@ def wp(s, Q, vcs):
     if k == "if":                                       
         return And(Implies(s[1], wp(s[2], Q, vcs)), Implies(Not(s[1]), wp(s[3], Q, vcs)))
     if k == "while":                                    
-        _, b, I, V, body = s
-        vcs.append(("выход:         I & !b -> Q", Implies(And(I, Not(b)), Q)))
-        vcs.append(("сохранение:    I & b -> wp(S, I)", Implies(And(I, b), wp(body, I, vcs))))
+        _, alpha, INV, f, B = s
+        vcs.append(("УК2  сохранение:            INV ∧ α → wp(B, INV)", Implies(And(INV, alpha), wp(B, INV, vcs))))
+        vcs.append(("УК3  выход:                 INV ∧ ¬α → Q", Implies(And(INV, Not(alpha)), Q)))
         _fresh[0] += 1
         v0 = Int(f"v0_{_fresh[0]}")
-        vcs.append(("ограниченность: I & b -> V >= 0", Implies(And(I, b), V >= 0)))
-        vcs.append(("убывание:      I & b & V=v0 -> wp(S, V < v0)",
-                    Implies(And(I, b, V == v0), wp(body, V < v0, [])))) 
-        return I
+        vcs.append(("УК4а завершение, f ∈ ℕ:      INV ∧ α → f ≥ 0", Implies(And(INV, alpha), f >= 0)))
+        vcs.append(("УК4б завершение, f убывает: INV ∧ α ∧ f = v0 → wp(B, f < v0)",
+                    Implies(And(INV, alpha, f == v0), wp(B, f < v0, []))))
+        return INV
     raise ValueError(k)
 
 
@@ -36,7 +36,8 @@ def valid(F):
 def verify(name, P, Q, body, show_wp=True):
     vcs = []
     W = wp(body, Q, vcs)
-    vcs.insert(0, ("начало:        P -> wp(тело, Q)", Implies(P, W)))
+    first = "УК1  инициализация:          P → wp(A, INV)" if vcs else "P → wp(тело, Q)"
+    vcs.insert(0, (first, Implies(P, W)))
     print(f"\n=== {name}")
     if show_wp: print("wp(тело, Q) =", simplify(W))
     ok = True
@@ -47,7 +48,7 @@ def verify(name, P, Q, body, show_wp=True):
     return ok
 
 
-x, lo, hi, r, n, s, i, d, q, a, b, y = Ints("x lo hi r n s i d q a b y")
+x, lo, hi, r, n, s, i, d, q = Ints("x lo hi r n s i d q")
 
 
 def clamp(pre=lo <= hi):
@@ -71,10 +72,30 @@ def divmod_():
     return And(x >= 0, d > 0), And(x == q * d + r, r >= 0, r < d), body
 
 
+def clamp_paths():
+    P, Q, _ = clamp()
+    print("\n=== clamp: четыре пути выполнения (if 1: r < lo, if 2: r > hi)")
+    ok = True
+    for t1 in (True, False):
+        c1, r1 = ((x < lo), lo) if t1 else (Not(x < lo), x)
+        for t2 in (True, False):
+            c2, r2 = ((r1 > hi), hi) if t2 else (Not(r1 > hi), r1)
+            name = f"if1: {'then' if t1 else 'else'}, if2: {'then' if t2 else 'else'}"
+            sol = Solver(); sol.add(P, c1, c2)
+            if sol.check() != sat:
+                print(f"  [недостижим при P] {name}  (путь пуст)")
+                continue
+            verdict, model = valid(Implies(And(P, c1, c2), substitute(Q, (r, r2))))
+            ok &= verdict == "доказано"
+            print(f"  [{verdict}] {name}: P ∧ условия пути → Q[r = {r2}]")
+    return ok
+
+
 if __name__ == "__main__":
     allok = True
     for name, f in (("clamp", clamp), ("sumto", sumto), ("divmod", divmod_)):
         allok &= verify(name, *f())
+    allok &= clamp_paths()
     print("\n--- Негативные проверки (скрипт обязан найти ошибку) ---")
     bad = []
     bad.append(verify("clamp без предусловия lo <= hi", *clamp(pre=Or(lo <= hi, lo > hi)), show_wp=False))
