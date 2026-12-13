@@ -1,0 +1,10 @@
+; VC для функции sumto: unsat = доказано, sat = контрпример
+(set-option :produce-models true)
+(set-logic ALL)
+(define-fun tdiv ((a Int) (b Int)) Int (ite (>= a 0) (ite (>= b 0) (div a b) (- (div a (- b)))) (ite (>= b 0) (- (div (- a) b)) (div (- a) (- b)))))
+(declare-const i_1 Int)
+(declare-const n Int)
+(declare-const s_2 Int)
+(assert (not (=> (and (>= n 0)) (and (and (and (<= 0 0) (<= 0 n)) (= (* 2 0) (* 0 (+ 0 1)))) (and (=> (and (and (and (<= 0 i_1) (<= i_1 n)) (= (* 2 s_2) (* i_1 (+ i_1 1)))) (< i_1 n)) (and (and (<= 0 (+ i_1 1)) (<= (+ i_1 1) n)) (= (* 2 (+ s_2 (+ i_1 1))) (* (+ i_1 1) (+ (+ i_1 1) 1))))) (=> (and (and (and (<= 0 i_1) (<= i_1 n)) (= (* 2 s_2) (* i_1 (+ i_1 1)))) (not (< i_1 n))) (= (* 2 s_2) (* n (+ n 1)))))))))
+(check-sat)
+(get-model)

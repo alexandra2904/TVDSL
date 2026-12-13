@@ -1,0 +1,16 @@
+// expect: verified
+// Сумма 1..n: инвариант с умножением, вызов функции по контракту.
+sumto(n: int) requires n >= 0 returns s: int ensures 2 * s == n * (n + 1) uses i: int {
+  s = 0; i = 0;
+  while (i < n) invariant 0 <= i and i <= n and 2 * s == i * (i + 1) {
+    i = i + 1;
+    s = s + i;
+  }
+}
+
+twice(x: int) returns r: int ensures r == 2 * x { r = x + x; }
+
+useTwice(a: int) requires a >= 0 returns r: int ensures r == 4 * a uses t: int {
+  t = twice(a);
+  r = twice(t);
+}

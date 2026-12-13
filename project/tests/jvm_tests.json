@@ -1,0 +1,620 @@
+{
+ "tests": [
+  {
+   "name": "арифметика, if/while, многозначный возврат (int[])",
+   "file": "programs/arith.funny",
+   "calls": [
+    {
+     "func": "add",
+     "args": [
+      2,
+      3
+     ],
+     "expect": "5"
+    },
+    {
+     "func": "divmod",
+     "args": [
+      17,
+      5
+     ],
+     "expect": "(3, 2)"
+    },
+    {
+     "func": "divmod",
+     "args": [
+      -17,
+      5
+     ],
+     "expect": "(-3, -2)"
+    },
+    {
+     "func": "divmod",
+     "args": [
+      1,
+      0
+     ],
+     "exception": "java.lang.ArithmeticException"
+    },
+    {
+     "func": "sumto",
+     "args": [
+      10
+     ],
+     "expect": "55"
+    },
+    {
+     "func": "sumto",
+     "args": [
+      0
+     ],
+     "expect": "0"
+    },
+    {
+     "func": "mx",
+     "args": [
+      3,
+      9
+     ],
+     "expect": "9"
+    },
+    {
+     "func": "mx",
+     "args": [
+      9,
+      3
+     ],
+     "expect": "9"
+    }
+   ]
+  },
+  {
+   "name": "массивы: пустой, рост с нулями, копирование, границы",
+   "file": "programs/arrays.funny",
+   "calls": [
+    {
+     "func": "grow1",
+     "args": [],
+     "expect": "[42]"
+    },
+    {
+     "func": "growarray",
+     "args": [],
+     "expect": "[42, 0, 0, 17]"
+    },
+    {
+     "func": "len",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expect": "3"
+    },
+    {
+     "func": "len",
+     "args": [
+      []
+     ],
+     "expect": "0"
+    },
+    {
+     "func": "get",
+     "args": [
+      [
+       5,
+       6,
+       7
+      ],
+      1
+     ],
+     "expect": "6"
+    },
+    {
+     "func": "get",
+     "args": [
+      [
+       5,
+       6,
+       7
+      ],
+      3
+     ],
+     "exception": "java.lang.ArrayIndexOutOfBoundsException"
+    },
+    {
+     "func": "get",
+     "args": [
+      [
+       5
+      ],
+      -1
+     ],
+     "exception": "java.lang.ArrayIndexOutOfBoundsException"
+    },
+    {
+     "func": "put",
+     "args": [
+      -1
+     ],
+     "exception": "java.lang.ArrayIndexOutOfBoundsException"
+    },
+    {
+     "func": "put",
+     "args": [
+      0
+     ],
+     "expect": "[1]"
+    },
+    {
+     "func": "put",
+     "args": [
+      2
+     ],
+     "expect": "[0, 0, 1]"
+    },
+    {
+     "func": "empty",
+     "args": [],
+     "expect": "[]"
+    },
+    {
+     "func": "copyboth",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expect": "([1, 2, 3], [99, 2, 3])"
+    },
+    {
+     "func": "copyboth",
+     "args": [
+      []
+     ],
+     "expect": "([], [99])"
+    },
+    {
+     "func": "sumarr",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "expect": "10"
+    },
+    {
+     "func": "sumarr",
+     "args": [
+      []
+     ],
+     "expect": "0"
+    },
+    {
+     "func": "squares",
+     "args": [
+      4
+     ],
+     "expect": "[0, 1, 4, 9]"
+    },
+    {
+     "func": "squares",
+     "args": [
+      0
+     ],
+     "expect": "[]"
+    },
+    {
+     "func": "usesquares",
+     "args": [
+      4
+     ],
+     "expect": "18"
+    },
+    {
+     "func": "readend",
+     "args": [
+      [
+       1
+      ]
+     ],
+     "exception": "java.lang.ArrayIndexOutOfBoundsException"
+    },
+    {
+     "func": "lastzero",
+     "args": [
+      3
+     ],
+     "expect": "(0, 4)"
+    }
+   ]
+  },
+  {
+   "name": "рекурсия, кортежные вызовы, условия, переполнение, деление",
+   "file": "programs/calls.funny",
+   "calls": [
+    {
+     "func": "fact",
+     "args": [
+      5
+     ],
+     "expect": "120"
+    },
+    {
+     "func": "fact",
+     "args": [
+      1
+     ],
+     "expect": "1"
+    },
+    {
+     "func": "fib",
+     "args": [
+      10
+     ],
+     "expect": "55"
+    },
+    {
+     "func": "swap",
+     "args": [
+      1,
+      2
+     ],
+     "expect": "(2, 1)"
+    },
+    {
+     "func": "triple",
+     "args": [
+      4
+     ],
+     "expect": "(4, 8, 12)"
+    },
+    {
+     "func": "usecalls",
+     "args": [
+      1,
+      2
+     ],
+     "expect": "1642"
+    },
+    {
+     "func": "pair",
+     "args": [
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     "expect": "(7, [0, 8, 9])"
+    },
+    {
+     "func": "usepair",
+     "args": [
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     "expect": "703"
+    },
+    {
+     "func": "logic",
+     "args": [
+      1,
+      2
+     ],
+     "expect": "11"
+    },
+    {
+     "func": "logic",
+     "args": [
+      2,
+      1
+     ],
+     "expect": "111"
+    },
+    {
+     "func": "logic",
+     "args": [
+      0,
+      0
+     ],
+     "expect": "10"
+    },
+    {
+     "func": "logic",
+     "args": [
+      -1,
+      -1
+     ],
+     "expect": "110"
+    },
+    {
+     "func": "ovf",
+     "args": [
+      2147483647
+     ],
+     "expect": "-1"
+    },
+    {
+     "func": "neg",
+     "args": [
+      5
+     ],
+     "expect": "-2"
+    },
+    {
+     "func": "divz",
+     "args": [
+      7,
+      2
+     ],
+     "expect": "3"
+    },
+    {
+     "func": "divz",
+     "args": [
+      7,
+      0
+     ],
+     "exception": "java.lang.ArithmeticException"
+    },
+    {
+     "func": "divz",
+     "args": [
+      -2147483648,
+      -1
+     ],
+     "expect": "-2147483648"
+    }
+   ]
+  },
+  {
+   "name": "assert/assume БЕЗ флага не влияют на выполнение",
+   "file": "programs/asserts.funny",
+   "calls": [
+    {
+     "func": "chk",
+     "args": [
+      -1
+     ],
+     "expect": "-2"
+    },
+    {
+     "func": "asm",
+     "args": [
+      0
+     ],
+     "exception": "java.lang.ArithmeticException"
+    },
+    {
+     "func": "asm",
+     "args": [
+      5
+     ],
+     "expect": "20"
+    },
+    {
+     "func": "viaformula",
+     "args": [
+      100
+     ],
+     "expect": "100"
+    },
+    {
+     "func": "inloop",
+     "args": [
+      2
+     ],
+     "expect": "-9"
+    }
+   ]
+  },
+  {
+   "name": "[бонус] assert/assume С флагом --runtime-asserts бросают исключение",
+   "file": "programs/asserts.funny",
+   "flags": {
+    "runtime_asserts": true
+   },
+   "calls": [
+    {
+     "func": "chk",
+     "args": [
+      3
+     ],
+     "expect": "6"
+    },
+    {
+     "func": "chk",
+     "args": [
+      -1
+     ],
+     "exception": "java.lang.IllegalStateException"
+    },
+    {
+     "func": "asm",
+     "args": [
+      0
+     ],
+     "exception": "java.lang.IllegalStateException"
+    },
+    {
+     "func": "asm",
+     "args": [
+      5
+     ],
+     "expect": "20"
+    },
+    {
+     "func": "viaformula",
+     "args": [
+      100
+     ],
+     "exception": "java.lang.IllegalStateException"
+    },
+    {
+     "func": "viaformula",
+     "args": [
+      7
+     ],
+     "expect": "7"
+    },
+    {
+     "func": "inloop",
+     "args": [
+      1
+     ],
+     "expect": "-5"
+    },
+    {
+     "func": "inloop",
+     "args": [
+      2
+     ],
+     "exception": "java.lang.IllegalStateException"
+    }
+   ]
+  },
+  {
+   "name": "[бонус] многозначный возврат через record-класс",
+   "file": "programs/arith.funny",
+   "flags": {
+    "record_returns": true
+   },
+   "expect_classes": [
+    "Arith.class",
+    "Arith$divmodResult.class"
+   ],
+   "calls": [
+    {
+     "func": "divmod",
+     "args": [
+      17,
+      5
+     ],
+     "expect": "(3, 2)"
+    },
+    {
+     "func": "divmod",
+     "args": [
+      1,
+      0
+     ],
+     "exception": "java.lang.ArithmeticException"
+    },
+    {
+     "func": "add",
+     "args": [
+      2,
+      3
+     ],
+     "expect": "5"
+    }
+   ]
+  },
+  {
+   "name": "record для кортежа с массивом (авто)",
+   "file": "programs/calls.funny",
+   "expect_classes": [
+    "Calls$pairResult.class"
+   ],
+   "calls": [
+    {
+     "func": "pair",
+     "args": [
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     "expect": "(7, [0, 8, 9])"
+    }
+   ]
+  },
+  {
+   "name": "ошибка: запись в параметр",
+   "source": "f(a: int) returns r: int { a = 1; r = a; }",
+   "compile_error": "доступен только для чтения"
+  },
+  {
+   "name": "ошибка: запись в параметр-массив",
+   "source": "f(a: int[]) returns r: int { a[0] = 1; r = 0; }",
+   "compile_error": "только для чтения"
+  },
+  {
+   "name": "ошибка: несовместимые типы",
+   "source": "f(a: int[]) returns r: int { r = a; }",
+   "compile_error": "несовместимые типы"
+  },
+  {
+   "name": "ошибка: кортеж: число значений",
+   "source": "g() returns x: int, y: int { x = 1; y = 2; }\nf() returns r: int { r = g(); }",
+   "compile_error": "возвращает значений"
+  },
+  {
+   "name": "ошибка: кортеж: число переменных слева",
+   "source": "g() returns x: int, y: int { x = 1; y = 2; }\nf() returns r: int uses a: int { a, r = g(); r, a, a = g(); }",
+   "compile_error": "возвращает значений"
+  },
+  {
+   "name": "ошибка: число аргументов",
+   "source": "g(a: int) returns x: int { x = a; }\nf() returns r: int { r = g(1, 2); }",
+   "compile_error": "ожидает аргументов"
+  },
+  {
+   "name": "ошибка: тип аргумента",
+   "source": "g(a: int[]) returns x: int { x = length(a); }\nf() returns r: int { r = g(1); }",
+   "compile_error": "ожидался int[]"
+  },
+  {
+   "name": "ошибка: неизвестное имя",
+   "source": "f() returns r: int { r = zzz; }",
+   "compile_error": "неизвестное имя"
+  },
+  {
+   "name": "ошибка: неизвестная функция",
+   "source": "f() returns r: int { r = nope(1); }",
+   "compile_error": "неизвестная функция"
+  },
+  {
+   "name": "ошибка: индекс не int",
+   "source": "f(a: int[]) returns r: int { r = a[a]; }",
+   "compile_error": "индекс массива"
+  },
+  {
+   "name": "ошибка: синтаксис: пустое выражение",
+   "source": "f() returns r: int { r = ; }",
+   "compile_error": "PARSE ERROR"
+  },
+  {
+   "name": "ошибка: синтаксис: нет ;",
+   "source": "f() returns r: int { r = 1 }",
+   "compile_error": "PARSE ERROR"
+  },
+  {
+   "name": "ошибка: лексика: неизвестный символ",
+   "source": "f() returns r: int { r = 1 # 2; }",
+   "compile_error": "LEXER ERROR"
+  },
+  {
+   "name": "ошибка: повторное имя",
+   "source": "f(a: int) returns a: int { a = 1; }",
+   "compile_error": "повторное объявление"
+  },
+  {
+   "name": "ошибка: повторное определение функции",
+   "source": "f() returns r: int { r = 1; }\nf() returns r: int { r = 2; }",
+   "compile_error": "повторное определение"
+  }
+ ]
+}

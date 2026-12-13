@@ -1,0 +1,42 @@
+// рекурсия, кортежные вызовы, условия
+fact(n: int) returns r: int {
+  if (n <= 1) r = 1; else r = n * fact(n - 1);
+}
+
+fib(n: int) returns r: int {
+  if (n < 2) r = n; else r = fib(n - 1) + fib(n - 2);
+}
+
+swap(a: int, b: int) returns x: int, y: int { x = b; y = a; }
+
+triple(a: int) returns x: int, y: int, z: int { x = a; y = a * 2; z = a * 3; }
+
+usecalls(a: int, b: int) returns r: int uses p: int, q: int, u: int, v: int, w: int {
+  p, q = swap(a, b);
+  u, v, w = triple(p);
+  r = u + v * 10 + w * 100 + q * 1000;
+}
+
+pair(a: int[]) returns lo: int, rest: int[] {
+  lo = a[0];
+  rest = a;
+  rest[0] = 0;
+}
+
+usepair(a: int[]) returns r: int uses x: int, b: int[] {
+  x, b = pair(a);
+  r = x * 100 + b[0] + length(b);
+}
+
+logic(a: int, b: int) returns r: int {
+  r = 0;
+  if (a > 0 and b > 0 or not (a == b)) r = r + 1;
+  if (a > 0 -> b > 0) r = r + 10;
+  if (not (a < b) and a != 0) r = r + 100;
+}
+
+ovf(a: int) returns r: int { r = a * 2 + 1; }
+
+neg(a: int) returns r: int { r = -a - -3; }
+
+divz(a: int, b: int) returns r: int { r = a / b; }

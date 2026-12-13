@@ -1,0 +1,10 @@
+; VC для функции useTwice: unsat = доказано, sat = контрпример
+(set-option :produce-models true)
+(set-logic ALL)
+(define-fun tdiv ((a Int) (b Int)) Int (ite (>= a 0) (ite (>= b 0) (div a b) (- (div a (- b)))) (ite (>= b 0) (- (div (- a) b)) (div (- a) (- b)))))
+(declare-const a Int)
+(declare-const r_1 Int)
+(declare-const r_2 Int)
+(assert (not (=> (and (>= a 0)) (and true (=> (and (= r_2 (* 2 a))) (and true (=> (and (= r_1 (* 2 r_2))) (= r_1 (* 4 a)))))))))
+(check-sat)
+(get-model)

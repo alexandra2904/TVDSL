@@ -1,0 +1,44 @@
+// массивы: пустая инициализация, рост с нулями, копирование, границы
+grow1() returns a: int[] { a[0] = 42; }
+
+growarray() returns a: int[] {
+  a[0] = 42;
+  a[3] = 17;
+}
+
+len(a: int[]) returns n: int { n = length(a); }
+
+get(a: int[], i: int) returns v: int { v = a[i]; }
+
+put(i: int) returns a: int[] { a[i] = 1; }
+
+empty() returns a: int[] { }
+
+copyboth(a: int[]) returns same: int[], changed: int[] {
+  same = a;
+  changed = a;
+  changed[0] = 99;
+}
+
+sumarr(a: int[]) returns s: int uses i: int {
+  s = 0; i = 0;
+  while (i < length(a)) { s = s + a[i]; i = i + 1; }
+}
+
+squares(n: int) returns a: int[] uses i: int {
+  i = 0;
+  while (i < n) { a[i] = i * i; i = i + 1; }
+}
+
+usesquares(n: int) returns total: int uses b: int[] {
+  b = squares(n);
+  total = sumarr(b) + length(b);
+}
+
+readend(a: int[]) returns v: int { v = a[length(a)]; }
+
+lastzero(n: int) returns v: int, len: int uses a: int[] {
+  a[n] = 5;
+  v = a[n - 1];
+  len = length(a);
+}

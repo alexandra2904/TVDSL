@@ -1,0 +1,12 @@
+; VC для функции main: unsat = доказано, sat = контрпример
+(set-option :produce-models true)
+(set-logic ALL)
+(define-fun tdiv ((a Int) (b Int)) Int (ite (>= a 0) (ite (>= b 0) (div a b) (- (div a (- b)))) (ite (>= b 0) (- (div (- a) b)) (div (- a) (- b)))))
+(declare-const arr (Array Int Int))
+(declare-const arr_len Int)
+(declare-const i_4 Int)
+(declare-const m_5 (Array Int Int))
+(declare-const n Int)
+(assert (not (=> (and (and (= n arr_len) (> arr_len 0)) (>= arr_len 0)) (and (and (and (forall ((j_q2 Int)) (or (not (and (<= 0 j_q2) (< j_q2 0))) (and (= (select arr j_q2) (select arr (- (- n 1) j_q2))) (= (select arr (- (- n 1) j_q2)) (select arr j_q2))))) (forall ((k_q3 Int)) (or (not (and (<= 0 k_q3) (<= k_q3 (- (- n 1) 0)))) (= (select arr k_q3) (select arr k_q3))))) (<= 0 (tdiv n 2))) (and (=> (and (and (and (forall ((j_q2 Int)) (or (not (and (<= 0 j_q2) (< j_q2 i_4))) (and (= (select m_5 j_q2) (select arr (- (- n 1) j_q2))) (= (select m_5 (- (- n 1) j_q2)) (select arr j_q2))))) (forall ((k_q3 Int)) (or (not (and (<= i_4 k_q3) (<= k_q3 (- (- n 1) i_4)))) (= (select m_5 k_q3) (select arr k_q3))))) (<= i_4 (tdiv n 2))) (< i_4 (tdiv n 2))) (and (and (forall ((j_q2 Int)) (or (not (and (<= 0 j_q2) (< j_q2 (+ i_4 1)))) (and (= (select (store (store m_5 i_4 (select m_5 (- (- n 1) i_4))) (- (- n 1) i_4) (select m_5 i_4)) j_q2) (select arr (- (- n 1) j_q2))) (= (select (store (store m_5 i_4 (select m_5 (- (- n 1) i_4))) (- (- n 1) i_4) (select m_5 i_4)) (- (- n 1) j_q2)) (select arr j_q2))))) (forall ((k_q3 Int)) (or (not (and (<= (+ i_4 1) k_q3) (<= k_q3 (- (- n 1) (+ i_4 1))))) (= (select (store (store m_5 i_4 (select m_5 (- (- n 1) i_4))) (- (- n 1) i_4) (select m_5 i_4)) k_q3) (select arr k_q3))))) (<= (+ i_4 1) (tdiv n 2)))) (=> (and (and (and (forall ((j_q2 Int)) (or (not (and (<= 0 j_q2) (< j_q2 i_4))) (and (= (select m_5 j_q2) (select arr (- (- n 1) j_q2))) (= (select m_5 (- (- n 1) j_q2)) (select arr j_q2))))) (forall ((k_q3 Int)) (or (not (and (<= i_4 k_q3) (<= k_q3 (- (- n 1) i_4)))) (= (select m_5 k_q3) (select arr k_q3))))) (<= i_4 (tdiv n 2))) (not (< i_4 (tdiv n 2)))) (forall ((j_q1 Int)) (or (not (and (<= 0 j_q1) (< j_q1 n))) (= (select m_5 j_q1) (select arr (- (- n 1) j_q1)))))))))))
+(check-sat)
+(get-model)

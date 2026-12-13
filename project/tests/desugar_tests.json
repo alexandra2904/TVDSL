@@ -1,0 +1,19 @@
+{
+ "tests": [
+  {
+   "name": "a[i]=v -> a=set(a,i,v)",
+   "input": "f() returns a: int[] uses i: int { i = 1; a[i] = 5; }",
+   "expected": "f() returns a: int[] uses i: int\n{\n  i = 1;\n  a = set(a, i, 5);\n}"
+  },
+  {
+   "name": "индекс и значение -- выражения; вложенные if/while",
+   "input": "f(n: int) returns a: int[] uses i: int { i = 0; while (i < n) { if (i > 1) a[i + 1] = a[i - 1] * 2; else a[0] = n; i = i + 1; } }",
+   "expected": "f(n: int) returns a: int[] uses i: int\n{\n  i = 0;\n  while (i < n)\n    {\n      if (i > 1)\n        a = set(a, i + 1, a[i - 1] * 2);\n      else\n        a = set(a, 0, n);\n      i = i + 1;\n    }\n}"
+  },
+  {
+   "name": "скалярные присваивания и кортежи не меняются",
+   "input": "g(x: int) returns p: int, q: int { p = x; q = x; }\nf(x: int) returns r: int uses u: int, v: int { u, v = g(x); r = u + v; }",
+   "expected": "g(x: int) returns p: int, q: int\n{\n  p = x;\n  q = x;\n}\n\nf(x: int) returns r: int uses u: int, v: int\n{\n  u, v = g(x);\n  r = u + v;\n}"
+  }
+ ]
+}

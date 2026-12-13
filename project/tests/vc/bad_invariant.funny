@@ -1,0 +1,9 @@
+// expect: counterexample
+// Инвариант не сохраняется телом цикла (s растёт на i + 1, а не на i).
+sumbad(n: int) requires n >= 0 returns s: int ensures s == n * (n - 1) / 2 uses i: int {
+  s = 0; i = 0;
+  while (i < n) invariant 2 * s == i * (i - 1) and 0 <= i and i <= n {
+    i = i + 1;
+    s = s + i;
+  }
+}

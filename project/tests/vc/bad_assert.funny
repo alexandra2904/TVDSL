@@ -1,0 +1,3 @@
+// expect: counterexample
+// assert без подходящего requires: контрпример x <= 0.
+f(x: int) returns r: int ensures r > 0 { assert x > 0; r = x; }

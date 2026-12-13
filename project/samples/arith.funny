@@ -1,0 +1,16 @@
+// арифметика, if/while, множественный возврат
+add(a: int, b: int) returns r: int { r = a + b; }
+
+divmod(a: int, b: int) returns q: int, r: int {
+  q = a / b;
+  r = a - q * b;
+}
+
+sumto(n: int) returns s: int uses i: int {
+  s = 0; i = 1;
+  while (i <= n) { s = s + i; i = i + 1; }
+}
+
+mx(a: int, b: int) returns m: int {
+  if (a > b) m = a; else m = b;
+}

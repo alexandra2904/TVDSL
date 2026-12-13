@@ -1,0 +1,10 @@
+; VC для функции main: unsat = доказано, sat = контрпример
+(set-option :produce-models true)
+(set-logic ALL)
+(define-fun tdiv ((a Int) (b Int)) Int (ite (>= a 0) (ite (>= b 0) (div a b) (- (div a (- b)))) (ite (>= b 0) (- (div (- a) b)) (div (- a) (- b)))))
+(declare-const n Int)
+(declare-const x_1 Int)
+(declare-const y_2 Int)
+(assert (not (=> (and (>= n 0)) (and (and (and (>= 0 0) (= 0 (* 0 0))) (and (or (not (>= 0 1)) (<= (* (- 0 1) (- 0 1)) n)) (or (not (< 0 1)) (<= 0 n)))) (and (=> (and (and (and (>= x_1 0) (= y_2 (* x_1 x_1))) (and (or (not (>= x_1 1)) (<= (* (- x_1 1) (- x_1 1)) n)) (or (not (< x_1 1)) (<= 0 n)))) (<= y_2 n)) (and (and (>= (+ x_1 1) 0) (= (+ (+ y_2 (* 2 x_1)) 1) (* (+ x_1 1) (+ x_1 1)))) (and (or (not (>= (+ x_1 1) 1)) (<= (* (- (+ x_1 1) 1) (- (+ x_1 1) 1)) n)) (or (not (< (+ x_1 1) 1)) (<= 0 n))))) (=> (and (and (and (>= x_1 0) (= y_2 (* x_1 x_1))) (and (or (not (>= x_1 1)) (<= (* (- x_1 1) (- x_1 1)) n)) (or (not (< x_1 1)) (<= 0 n)))) (not (<= y_2 n))) (and (<= (* (- x_1 1) (- x_1 1)) n) (> (* (+ (- x_1 1) 1) (+ (- x_1 1) 1)) n))))))))
+(check-sat)
+(get-model)

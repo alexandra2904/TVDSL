@@ -1,0 +1,13 @@
+// assert/assume: без флага не влияют на выполнение, с --runtime-asserts бросают исключение
+pos(x: int) => x > 0
+
+chk(x: int) returns r: int { assert x > 0; r = x * 2; }
+
+asm(x: int) returns r: int { assume x != 0; r = 100 / x; }
+
+viaformula(x: int) returns r: int { assert pos(x) and x < 100; r = x; }
+
+inloop(n: int) returns s: int uses i: int {
+  s = 0; i = 0;
+  while (i < n) { assert s >= 0; s = s + i - 5; i = i + 1; }
+}

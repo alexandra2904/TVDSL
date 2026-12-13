@@ -1,0 +1,14 @@
+// expect: verified
+// Запись в пустой массив и его расширение: длина и нули в пропущенных позициях.
+growarray() returns a: int[]
+  ensures length(a) == 4 and a[0] == 42 and a[1] == 0 and a[2] == 0 and a[3] == 17 {
+  a[0] = 42;
+  a[3] = 17;
+}
+
+copyKeeps(a: int[]) requires length(a) > 0 returns b: int[], c: int[]
+  ensures b[0] == 99 and c[0] == a[0] and length(b) == length(a) uses i: int {
+  b = a;
+  c = a;
+  b[0] = 99;
+}
