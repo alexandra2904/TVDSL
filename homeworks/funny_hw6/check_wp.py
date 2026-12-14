@@ -16,12 +16,12 @@ def wp(s, Q, vcs):
         return And(Implies(s[1], wp(s[2], Q, vcs)), Implies(Not(s[1]), wp(s[3], Q, vcs)))
     if k == "while":                                    
         _, alpha, INV, f, B = s
-        vcs.append(("УК2  сохранение:            INV ∧ α → wp(B, INV)", Implies(And(INV, alpha), wp(B, INV, vcs))))
-        vcs.append(("УК3  выход:                 INV ∧ ¬α → Q", Implies(And(INV, Not(alpha)), Q)))
+        vcs.append(("сохранение:            INV ∧ α → wp(B, INV)", Implies(And(INV, alpha), wp(B, INV, vcs))))
+        vcs.append(("выход:                 INV ∧ ¬α → Q", Implies(And(INV, Not(alpha)), Q)))
         _fresh[0] += 1
         v0 = Int(f"v0_{_fresh[0]}")
-        vcs.append(("УК4а завершение, f ∈ ℕ:      INV ∧ α → f ≥ 0", Implies(And(INV, alpha), f >= 0)))
-        vcs.append(("УК4б завершение, f убывает: INV ∧ α ∧ f = v0 → wp(B, f < v0)",
+        vcs.append(("завершение, f ∈ ℕ:      INV ∧ α → f ≥ 0", Implies(And(INV, alpha), f >= 0)))
+        vcs.append(("завершение, f убывает: INV ∧ α ∧ f = v0 → wp(B, f < v0)",
                     Implies(And(INV, alpha, f == v0), wp(B, f < v0, []))))
         return INV
     raise ValueError(k)
@@ -36,7 +36,7 @@ def valid(F):
 def verify(name, P, Q, body, show_wp=True):
     vcs = []
     W = wp(body, Q, vcs)
-    first = "УК1  инициализация:          P → wp(A, INV)" if vcs else "P → wp(тело, Q)"
+    first = "инициализация:          P → wp(A, INV)" if vcs else "P → wp(тело, Q)"
     vcs.insert(0, (first, Implies(P, W)))
     print(f"\n=== {name}")
     if show_wp: print("wp(тело, Q) =", simplify(W))
